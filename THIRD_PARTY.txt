@@ -1,0 +1,10 @@
+BATHYROOM 1.1   /   Runtime components
+
+The portable Windows edition includes CPython 3.12.10 x64 and Tcl/Tk from
+the Python Software Foundation Windows distribution. See runtime/LICENSE.txt
+and the licence notices in runtime/packages/*.dist-info. The application
+uses NumPy, SciPy, contourpy, Pillow, ReportLab, openpyxl, pyproj, pyshp,
+rasterio, laspy, lazrs and Shapely. Third-party projects retain their own
+copyrights and licences. The packages directory contains installed wheel
+metadata, dependency notices, PROJ and GDAL data. The separate source
+edition uses requirements.txt and does not include a Windows runtime.

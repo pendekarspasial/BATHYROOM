@@ -1,0 +1,3 @@
+Date,Start,End,Shift,Condition,Remarks
+2025-01-01,07:00,14:59:59,A,Calm,Synthetic example
+2025-01-01,15:00,06:59:59,B,Rough,Synthetic overnight shift

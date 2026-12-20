@@ -1,0 +1,174 @@
+BATHYROOM 1.2.1    Paket GitHub menggunakan START.bat. Lihat README.md dan Seabed Examples/README_ID.txt.
+
+BATHYROOM 1.2.1    /    Panduan cepat
+
+Cara tercepat untuk mencoba semua jendela
+Klik Open project lalu buka Examples\Training.bathyroom. File ini berisi
+dua kanal dan 56 crossing sintetis. Coba Tools > Line quality, lalu klik
+dua kali sebuah crossing dan ganti kanal di Samples.
+
+1    Mulai
+Ekstrak seluruh ZIP ke folder lokal yang pendek, misalnya D:\Bathyroom.
+Di paket Windows x64 buka BATHYROOM.exe. Folder runtime harus tetap di
+sampingnya. Jika gagal, buka START.bat agar pesan kesalahan terlihat.
+Paket Source memakai START.bat, Python 3.12 x64 beserta Tk dan pip.
+Koneksi internet dibutuhkan untuk dependensi yang belum ada pada paket Source.
+VERIFY.bat menjalankan pemeriksaan dengan data sintetis dalam folder sementara.
+Tidak ada data survei asli pengguna di dalam paket.
+
+2    Uji pertama
+Pilih Browse, buka Examples\Tracks.csv, pilih folder hasil dan Continue.
+Pilih Survey lines. Isi Source EPSG dan Working EPSG dengan 32749 untuk
+contoh ini saja. Cek kolom X, Y, Depth1, Depth2, Line_ID, Role dan Time.
+Klik Validate and review. Ada 18 lintasan. Pilih Confirm tracks, gunakan
+orde 1a dan radius 2 m, lalu Process survey. Ada 56 crossing pada tiap kanal.
+Satu lintasan sengaja digeser secara vertikal. Pada D1 ada 18 lonjakan.
+Untuk model contoh, gunakan sel sumber 4 m di Model > Raster.
+Coba Tools > Outlier review, Hampel / MAD, Limit 1, Radius 10.
+Klik dua kali pada hasil untuk melacak titik ke peta. Pemeriksaan ini
+tidak menghapus atau mengubah status titik. Gunakan Tools > Line quality
+untuk mengecek statistik lintasan. Klik dua kali baris atau pilih Profile.
+
+Examples\Points.xyz berisi delapan titik tanpa urutan lintasan. Gunakan
+Scattered points dengan EPSG 32749 dan sel sumber 3 m. Examples\Grid.tif
+berisi raster sintetis. Aplikasi membaca satu band terpilih dan menjaga
+NoData. Examples\Map.pdf adalah contoh lembar peta. Synthetic_EDT.zip
+berisi 20 lintasan sintetis dengan 75 crossing per kanal. Untuk EDT, pilih
+ZIP langsung, konfirmasi validasi, lalu gunakan pengaturan bawaan.
+
+3    Input survei
+XYZ, CSV, TSV, DAT atau TXT dapat memakai pemisah spasi, tab, koma,
+titik koma atau |. Untuk desimal koma, pilih pemisah lain. Header dan
+Skip rows mengatur awal data. Klik Refresh preview sebelum memetakan kolom.
+Pilih Folder untuk banyak tabel dengan format dan urutan kolom yang sama.
+Gunakan folder khusus input. Folder berisi EDT diprioritaskan sebagai EDT.
+Satu file Excel dibaca per sheet. SHP dan GeoPackage harus bergeometri
+titik. LAS/LAZ digunakan sebagai titik, tanpa pemrosesan gelombang mentah.
+Pilih Save template agar pemetaan dan konversi bisa dipakai lagi.
+Quality flag hanya berlaku bila kode penolakan diisi. Kode dipisahkan
+koma. Baris terkait dipertahankan tanpa Z yang dapat digunakan.
+
+X adalah Easting atau bujur, Y adalah Northing atau lintang. Gunakan CRS
+sesuai metadata sumber. Working EPSG harus berupa proyeksi dalam meter.
+Untuk contoh koordinat geografis WGS 84, input 4326 dan pilih UTM lokal
+yang sesuai untuk perhitungan. Jangan mengasumsikan zona dari contoh.
+Depth (+ down) mempertahankan tanda. Depth (− down) dan Elevation (+ up)
+membalik tanda. Unit ft dikalikan 0,3048. Offset eksplisit ditambahkan
+setelah konversi. Pemilihan datum hanya mencatat metadata. Aplikasi tidak
+menentukan datum dari nilai Z dan tidak mengoreksi pasut atau SVP otomatis.
+Gunakan kedalaman yang sudah dikoreksi pada referensi vertikal yang sama.
+
+Survey lines memerlukan pengamatan berurutan di setiap lintasan. Periksa
+arah, waktu, pemisah, peran dan batas gap sebelum konfirmasi. Nama file
+dipakai jika Line ID tidak ada. Setiap baris tabel kandidat dapat diubah,
+dipisah, digabung, dibalik, dinamai atau dikeluarkan. Ctrl+klik untuk
+memilih beberapa baris. Merge mengikuti urutan tabel. Jika tidak yakin
+urutannya, pilih Scattered points. Tidak ada crossing untuk titik acak
+atau raster. Untuk tabel tanpa planned lines, pembersihan berdasarkan
+koridor EDT tidak berlaku. Titik lonjakan lokal dapat ditandai pada jalur
+yang telah dikonfirmasi. Keputusan crossing di atas batas tidak otomatis
+mengeluarkan titik dari raster. Hasil TVU merupakan skrining CI95 dan selisih.
+
+4    Pemeriksaan
+Tools di jendela 01 membuka dashboard, statistik lintasan, pemeriksaan
+outlier, sumber raster, pengukuran model dan pembuatan peta.
+Tools pada jendela peta menawarkan Original, Automatic, Edited dan
+Removed only. Original menampilkan posisi sebelum filter. Gunakan Edited
+untuk mengubah data. Delete dan Restore mengubah kanal yang aktif saja.
+Di Soundings > Profile pilih kanal dan Point, Box atau Polygon, tekan
+Finish untuk poligon lalu pilih Delete atau Restore. Undo/Redo berlaku
+pada riwayat kanal itu. Profil yang ditarik pada raster hanya untuk inspeksi.
+Measure pada peta mengikuti titik terdekat dalam jangkauan kursor.
+Measure on model mengambil kedalaman grid. Finish menutup alat ukur.
+Luas dihitung dari poligon tertutup. Jarak mengikuti jalur yang diklik.
+Arah dan kemiringan mengikuti ruas terakhir, positif berarti makin dalam.
+
+5    Model, ekspor, penyimpanan
+Tools > Raster sources mengatur kelas, fallback, nilai per sel, minimum
+sampel, jangkauan interpolasi dan smoothing. Nilai 0 pada reach berarti
+otomatis. Clip SHP memerlukan poligon dengan .prj yang sama dengan CRS
+kerja. Pemotongan memakai pusat sel setelah interpolasi. Batas luar tidak
+menjadi penghalang interpolasi. Klik kanan untuk melihat bukti per sel.
+Ekspor GeoTIFF mengikuti pengaturan raster. Output EPSG berlaku untuk
+keluaran spasial di Export. Laporan dan peta cetak memakai CRS kerja.
+Tools > Map layout mengekspor PDF atau PNG 300 dpi. Isi identitas dahulu
+di File > Project properties. Simpan proyek melalui Ctrl+S.
+Tools > Recover last snapshot membuka salinan pemulihan terakhir. Ada
+satu slot lokal yang diperbarui tiap dua menit bila berubah dan tidak
+sedang ada proses utama. Simpan hasil pemulihan dengan nama baru.
+
+
+BATHYROOM 1.2  |  Panduan pembaruan
+
+Pada paket GitHub gunakan START.bat.
+VERIFY.bat menjalankan pengujian sintetis dan membuka antarmuka sebentar.
+Jangan menimpa proyek lama. Pilih Save as untuk menyimpan hasil baru.
+
+01   Proses ulang ZIP EDT asli agar tanggal TND dibaca. Format TND yang
+     didukung adalah jam lalu M/D/YYYY. Jam berasal dari setiap rekaman,
+     dalam skala waktu alat. Zona waktu EDT tidak diasumsikan. Jam yang
+     melintasi tengah malam (turun >12 jam) menambah satu hari.
+     Untuk tabel, petakan Date (YYYY-MM-DD) dan Time (HH:MM:SS.sss)
+     atau satu datetime ISO ke Time. ISO dengan offset dinormalisasi
+     ke UTC. Angka Time berupa detik sejak tengah malam, atau Unix
+     seconds untuk 1980–2099. Date saja belum cukup untuk menentukan jam.
+     Jika perlu, pilih Tracks > Set date untuk hari awal rekaman jam saja.
+     Data lama tanpa tanggal tetap Unknown sampai dilengkapi.
+
+02   Window 04 > Tabs membuka semua halaman pada ukuran layar kecil.
+     Tracks berisi waktu awal dan akhir. Klik ganda untuk Soundings.
+     Waktu Main dan Cross diambil dari sampel terdekat di tiap lajur.
+     Jika tidak ada sampel, digunakan posisi terdekat pada file terkait
+     sebagai petunjuk waktu saja. Periksa baris Samples untuk jam asli.
+     History mencatat waktu edit komputer. Summary mencakup rentang survei.
+     Temporal > Chart menghitung per jalur menurut tanggal, jam atau shift.
+     Penyebut Above % adalah jumlah crossing yang dapat dinilai.
+     Gunakan Time filter untuk tanggal, rentang jam, shift dan peran.
+     Filter hanya memilih crossing. Clear menghapus filter waktu.
+
+03   Field Notes > Import CSV / XLSX. Lihat Examples/Field_Notes.csv.
+     Pakai jam yang sama dengan survei, tanggal ISO, jam HH:MM:SS.
+     End sebelum Start berarti hari berikutnya. Batas detik inklusif.
+     Interval tumpang tindih dapat membuat satu crossing masuk beberapa
+     shift. Impor mengganti catatan kedua kanal. Informasi kondisi
+     membantu investigasi, tidak menentukan penyebab maupun status QC.
+
+04   Crossings & TVU > klik ganda > Samples > Calculation untuk memeriksa
+     data, residual dan catatan lapangan. Review menyimpan status dan notes
+     tanpa mengubah kesimpulan numerik. Pilih Excel untuk semua crossing
+     kanal aktif dan rumus Excel pada crossing terpilih. Ekspor massal
+     melalui Export > QC workbook memakai pilihan aktif atau kasus pertama
+     di atas batas, lalu baris pertama bila tidak ada. Periksa K15 untuk ID.
+     Excel menghitung ulang formula saat dibuka. Export TVU mengikuti filter.
+     Gunakan Summary untuk membandingkan sebelum dan sesudah editing.
+     Bias, SD dan RMSE pada ringkasan berasal dari delta Cross - Main.
+
+05   CI95 memakai 1,96 kali standard error dari seluruh sounding dua jalur
+     dalam radius, dengan SD sampel (n-1). TVU max dihitung pada kedalaman
+     rata-rata gabungan. Within bila CI95 < TVU max. Minimal dua titik
+     per jalur mengapit perpotongan, sudut minimal 45 derajat.
+     Unassessed tidak dihitung sebagai lolos. Nilai parsial pada baris
+     tersebut hanya informasi. Disagreement menandai keputusan CI dan
+     |delta Z| yang berbeda. CI95 ini mengikuti lembar latihan dan tidak
+     mewakili seluruh sumber ketidakpastian atau sertifikasi orde.
+     Seperti pada 1.1, anomali Z dapat hadir dalam sampel crossing otomatis.
+     Periksa sumber dan status sampel. Raster standar mengecualikan anomali.
+
+06   Pada peta pilih Tools > Accept Review polygon. Gambar area, tekan
+     Enter atau klik kanan. Konfirmasikan jumlah Main dan Cross. Jika
+     seluruh jalur belum punya peran, tetapkan Main atau Cross untuk file.
+     Hanya Review dengan Z valid yang diterima. Warna hijau menandakan
+     Manually accepted. Edit berlaku pada satu kanal. Ctrl+Z dan Ctrl+Y
+     untuk mengurungkan dan mengulang edit sounding. Perpotongan jalur
+     terdampak dihitung ulang dari bagian bersih yang bersambung tanpa
+     menjembatani gap. Nomor crossing dapat berubah. Filter overlap dan
+     anomali tidak dilatih ulang. Simpan proyek setelah perubahan.
+
+07   Tools > Add crossing • snap atau custom, lalu klik dekat lokasi.
+     Pilih radius 0,1–10 m. Custom juga memilih kedua ID jalur.
+     Snap memakai segmen bersih. Jika lokasi sudah ada, radius disimpan
+     khusus di lokasi tersebut tanpa menduplikasi baris. Pilihan radius
+     lokal dipertahankan saat radius global berubah. Reference only
+     menyimpan cuplikan sampel di sekitar koordinat klik secara terpisah
+     di References, di luar statistik. Ulangi setelah mengedit data.
+     Undo/Redo hanya untuk edit sounding, bukan referensi dan pengaturan.

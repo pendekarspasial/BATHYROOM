@@ -1,0 +1,6 @@
+﻿Preset,corridor,angle,window,gap,seconds,minrun,end,continuity,bend,extend,recover,trim,detect,long,sep,over,vertical,terrain_guard
+Low relief,12.0,25.0,6.0,5.0,3.0,12.0,2.0,True,42.0,80,True,True,True,300.0,8.0,12.0,0.25,False
+Reef & rock,1.5,25.0,2.5,5.0,3.0,5.0,2.0,True,42.0,10,True,False,True,50,1.0,5.0,0.25,True
+Mobile sand,9.0,25.0,6.0,5.0,3.0,12.0,2.0,True,42.0,60,True,False,True,300.0,6.0,12.0,0.25,True
+Steep slopes,4.5,25.0,6.0,5.0,3.0,12.0,2.0,True,42.0,30,True,False,True,150,3.0,12.0,0.25,True
+Shallow channels,3.0,25.0,5.0,5.0,3.0,10.0,2.0,True,42.0,20,True,True,True,100,2.0,10.0,0.5,True

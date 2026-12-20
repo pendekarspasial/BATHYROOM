@@ -1,0 +1,7 @@
+{
+ "mode": "Survey lines", "source": "32749", "work": "32749",
+ "unit": "m", "datum": "Local (synthetic)", "sign": "Depth (+ down)",
+ "delimiter": "Comma", "header": true, "skip": "0", "offset": "0",
+ "decimal": ".", "gap": "30", "seconds": "10", "turn": "70",
+ "mapping": {"X":0, "Y":1, "Depth 1":2, "Depth 2":3, "Line ID":4, "Role":5, "Time":6, "Quality flag":-1}
+}

@@ -1,0 +1,74 @@
+1.2.1   Seabed Examples holds 15 dual-depth EDT surveys and an atlas. Updated EDT presets use spacing-based geometry and calibrated spike thresholds. All except Low relief use a local along-track detector. Check Advanced settings before processing field surveys.
+
+BATHYROOM 1.2  /  Acquisition timestamps, pooled CI screen, separate delta check, field notes, temporal chart, per-crossing reviews, polygon acceptance, manual crossings and reference snapshots, active Excel formulas. See QUICK_START_ID.txt.
+
+BATHYROOM 1.1     /     December 2026
+
+01   Import tables, point GIS layers and grids with a 20-row preview.
+     Text assumes UTF-8, optional BOM, and one separator per layout.
+     Excel imports stored values from a selected sheet. Point SHP, point
+     GeoPackage, LAS/LAZ and one GeoTIFF band are supported. RAW, ALL and
+     S7K require conversion in the acquisition software. Folder import
+     uses EDT recursively if present, otherwise top-level text tables.
+02   Source / working / output CRS. Project coordinates use metres and
+     XY order. UTM 49S and EPSG codes are accepted inputs. A vertical
+     datum is metadata. No inferred vertical datum transformation.
+     Offset is added in metres after sign and unit conversion.
+03   Survey reconstruction retains record order. IDs and file boundaries
+     partition the input. Gaps split candidates. When IDs are absent,
+     changes in direction can also split candidates. AUTO classifies a
+     heading within 35 degrees of the chosen axis as MAIN, within 35 of
+     its perpendicular as CROSS, and other headings as REVIEW.
+     Manual edits apply before confirmation. Longer gaps remain breaks
+     inside merged lines. EDT uses its own embedded plan and geometry.
+04   Import validation reports skipped XY, missing Z and time, duplicate
+     records and repeated XY for individual tables. Repeated XY can be a
+     valid crossing. Exclusion codes clear both depths on the input row.
+05   Tools > Line quality. Inspect signed bias, sample SD and RMSE. A bias
+     indicator is a screening heuristic. Nearby lines use median sampled
+     distance to the selected line. Double-click to inspect a crossing.
+06   Tools > Outlier review. Search current, positioned, finite depths
+     except manual deletions. The first 10,000 candidates can be displayed
+     and exported. Checks never delete points. Re-run after editing.
+     Median and Hampel use up to five records on each side within radius
+     in the same segment. Four references required. The Hampel limit is
+     the larger of the user floor and 3 x 1.4826 x MAD. Local plane fits
+     nearby XY points with at least five non-collinear neighbours.
+     Nearby lines checks the closest other track among 64 neighbours.
+     Depth rate is depth change per horizontal metre. Duplicate XY and
+     isolation check nearest distances. Review evidence before editing.
+07   Tools > Raster sources. Main, Cross, Recovered and fallback by default.
+     Optional Review, Overlap and Z anomaly. Deleted and missing-Z rows
+     are always excluded. Minimum count applies to occupied source cells.
+     Custom reach is measured from occupied centroids. The TIN and spline
+     also retain their geometric support tests. The clip is a final mask,
+     not an interpolation barrier. Smoothing is optional Gaussian
+     smoothing of valid cells only. Verify original measurements.
+08   Edit measured profiles via Soundings > Profile. Choose channel, use
+     point, box or polygon selection, Finish, Delete or Restore. Enable
+     Show observations to restore hidden depths. Undo/redo is per depth.
+09   Map Tools > Measure or Tools > Measure on model. Path length, area,
+     grid bearing clockwise from north, last slope and clipboard XYZ.
+10   Indexed map blocks, cached crossings, chunked table input, preview
+     rendering, progress, ETA and cooperative cancellation at job updates.
+     Recovery snapshot after changes, checked every two minutes when idle.
+     One rolling local copy in the user home folder under .bathyroom.
+11   Original, Automatic, Edited and Removed only are display modes.
+     Original displays positions including rejected rows. Automatic is
+     the pre-manual classification. Inspection reports current QC.
+12   Tools > Map layout exports a landscape A4/A3 PDF or PNG at 300 dpi.
+     Set metadata via File > Project properties. Optional logo, grid,
+     north arrow, legend, scale bar, contours and survey credits.
+13   Tools > Project dashboard shows project, track and QC summaries.
+14   Desktop icon, splash, recovery menu, portable x64 build and source.
+
+Limits
+The EDT geometry pipeline needs supported plan and projection headers.
+Table imports use confirmed tracks and a local spike check, not EDT plans.
+A point grid cannot recover acquisition order. A raster cannot recover
+individual soundings. Its point representation consists of cell centres.
+Source raster maximum 12 million cells, working raster maximum 6 million.
+Non-square, rotated or reprojected rasters use a north-up working grid.
+For large projects use a 64-bit computer with sufficient free memory and
+space. In-memory arrays, spatial checks and recovery copies require space.
+Do not use these displays or a TVU screening result for navigation.

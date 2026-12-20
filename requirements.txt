@@ -1,0 +1,12 @@
+numpy>=1.26
+scipy>=1.11
+contourpy
+Pillow>=10
+reportlab
+openpyxl
+pyproj
+pyshp>=2.3
+rasterio
+laspy
+lazrs
+shapely>=2

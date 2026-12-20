@@ -1,0 +1,130 @@
+BATHYROOM 1.2.1    /    CATATAN METODE DAN RUJUKAN
+
+1    DASAR MORFOLOGI
+
+L    Landas kontinen
+Gambar 2 pada publikasi PBB menunjukkan kemiringan rata-rata 0,1°.
+L2 memakai angka tersebut. L1 memakai 0,05° dan L3 memakai gradien miring
+sekitar 0,089°. Kedalaman awal 14, 22, 31 m serta undulasi amplitudo 3,5 cm
+merupakan variasi rancangan. Bidang ideal tidak mewakili semua landas.
+https://www.un.org/Depts/los/doalos_publications/publicationstexts/E.93V.16%20%28Eng.%29%20Definition%20of%20the%20Continental%20Shelf.pdf#page=15
+
+R    Terumbu dengan punggungan dan alur
+Duce dkk. (2016), Geomorphology 265, 68–83, melaporkan skala jarak alur
+17–34 m pada zona atas dan relief sekitar 0,5–1,5 m pada salah satu tipe.
+R1/R2/R3 memasangkan periode 18/34/26 m dengan relief 0,5/1/1,5 m di atas
+bidang 2,5°. Kombinasi ini menyederhanakan beberapa karakteristik publikasi.
+Pola kosinus berpangkat dan arah alur ditetapkan untuk latihan.
+https://doi.org/10.1016/j.geomorph.2016.04.018
+https://grgusyd.org/wp-content/uploads/2014/06/duce_et_al_2016.pdf#page=9
+
+S    Gelombang pasir
+Van Dijk & Kleinhans (2005), JGR Earth Surface, tabel statistik bentuk dasar
+Laut Utara. Panjang gelombang dan tinggi puncak ke lembah S1 = 760 dan 1,50 m,
+S2 = 203 dan 1,79 m. S3 menambah riak sepanjang 10,14 m setinggi 0,24 m,
+pilihan di bawah batas 0,40 m dalam tabel. Amplitudo sinus setengah tinggi.
+Simulasi statis ini tidak mengukur migrasi pasir atau perubahan antartanggal.
+https://doi.org/10.1029/2004JF000173
+https://publications.tno.nl/publication/34634666/IVaxKd/dijk-2005-processes.pdf#page=5
+
+W    Dinding ngarai
+Li dkk., Morphology and evolution of submarine canyons on the northwest
+South China Sea margin, pembahasan Gambar 10b–d, mencatat lereng 4,5–24°.
+W1/W2/W3 memakai 4,5/12/24°. Dimensi horizontal diperkecil untuk latihan.
+Batas datar dan lereng linier sengaja membentuk patahan gradien. Kedalaman
+awal 42 m dan lebar dasar ditentukan untuk simulasi penampang lokal.
+https://ricerca.ogs.it/retrieve/953179e7-7d45-4d63-81af-aba2ba5d70e1/Li%202022%20Morphology%20submarine%20canyons.pdf#page=6
+
+C    Alur estuari dangkal
+Reversed Lateral Circulation in a Sharp Estuarine Bend with Weak Stratification,
+Journal of Physical Oceanography 49 (2019), melaporkan lebar sekitar 50 m
+dan kedalaman rata-rata 5 m di bagian tengah estuari North River.
+C1 memakai parabola dari 2 m di tepi hingga 6,5 m di pusat sehingga rerata
+melintang tepat 5 m. C2 dan C3 menggeser sumbu 3 dan 5 m serta mengubah
+kedalaman bagian tengah 4% dan 12% dari relief. Variasi ini sintetis.
+https://doi.org/10.1175/JPO-D-18-0175.1
+
+2    DARI BENTUK DASAR KE GEOMETRI SURVEI
+
+IHO C-13 Bab 1 membahas orientasi lajur terhadap kontur. IHO S-44 edisi 6.2.0
+memberi contoh spasi survei. NOAA Field Procedures Manual 2020 menjelaskan
+perencanaan lajur dan pemeriksaan silang. Spasi proyek harus disesuaikan
+dengan sasaran survei. Ketiga rujukan tidak menetapkan koefisien filter ini.
+https://iho.int/uploads/user/pubs/cb/c-13/english/C-13_Chapter_1_and_contents.pdf#page=27
+https://iho.int/uploads/user/pubs/standards/s-44/S-44_Edition_6.2.0_adopted.pdf#page=17
+https://www.nauticalcharts.noaa.gov/publications/docs/standards-and-requirements/fpm/field_procedures_manual_2020.pdf#page=51
+
+Main umumnya memotong arah perubahan kontur secara melintang. Untuk terumbu,
+Cross membantu menampilkan relief antarpunggungan. Empat Cross ditempatkan
+pada 20, 40, 60 dan 80 persen panjang Main untuk pemeriksaan yang berulang.
+Spasi nominal S dipilih untuk melihat variasi melintang pada ukuran contoh.
+L memakai 40 m untuk undulasi 180 m. R memakai 5 m untuk periode minimum 18 m.
+S memakai 30 m untuk gelombang 203–760 m, dengan riak kecil terutama terekam
+sepanjang Main. W memakai 15 m untuk perubahan sumbu ngarai yang landai
+di arah timur. C memakai 10 m untuk kelokan sepanjang 140 m. Spasi ini tidak
+menjamin deteksi semua objek di antara dua lintasan.
+
+Kaidah rekayasa yang dipakai dalam workflow.py
+• Koridor 0,30 S dan jarak lateral overlap 0,20 S berada di bawah separuh
+  jarak antarlajur agar dua lajur bertetangga lebih mudah dibedakan.
+• Jendela tiap sisi w = S/2, dibatasi 2,5–6 m agar memuat sekitar 5–12 interval.
+  Panjang minimum run dan overlap adalah 2w. Pemulihan panjang memakai
+  min(300 m, 10 S) dan ekstensi min(100 m, 2 S).
+• Trim hanya aktif untuk L dan C. Ulangan di area dengan relief besar atau
+  dasar bergerak dipertahankan untuk inspeksi. Contoh ini tidak memuat
+  ulangan berimpit yang panjang sehingga akurasi trim belum diuji.
+• Batas arah 25°, pemulihan 42°, gap 5 m atau 3 detik dan margin 2 m
+  diwarisi dari konfigurasi dasar. Angka ini belum dioptimalkan per medan.
+  Aturan geometri tersebut adalah asumsi yang dapat disunting melalui Advanced
+  settings. Periksa spasi proyek dan kerapatan sounding sebelum memakainya.
+
+3    SIMULASI DAN KALIBRASI ANOMALI
+
+Langkah 0,50 m tiap 0,210 detik mengikuti pembulatan median sampel internal
+64 file EDT (369.632 langkah). Koordinat dan kedalaman dibangkitkan ulang.
+Galat bersama Gaussian bersimpangan baku 0,012 m, ditambah galat independen
+0,016/0,023 m untuk D1/D2. Offset tetap D2 sebesar +0,025 m. Setiap 67 sampel
+disisipkan lonjakan bergantian kanal dengan besar 0,55/1,2/2/3,8/5 m.
+Ini skenario uji terkendali, bukan estimasi galat instrumen. Koreksi akustik,
+pasut, heave dan ketidakpastian posisi tidak dimodelkan secara fisik.
+
+Tinjauan metode cleaning batimetri, terutama multibeam, menjadi konteks
+pendekatan lokal dan perlunya inspeksi manusia. Implementasi SBES berikut
+merupakan rancangan BATHYROOM dan tidak ditetapkan oleh artikel tersebut.
+https://doi.org/10.3390/geosciences10070254
+
+Baseline.csv dan Local.csv membandingkan 14 ambang pada contoh 1 dan 2
+masing-masing preset, digabung untuk kedua kanal. Baseline memakai pembanding
+lintasan paralel dan uji lonjakan dalam jalur sebelumnya, dengan geometri baru.
+Local menggunakan median tiga perkiraan linier dari pasangan tetangga simetris
+±1, ±2 dan ±3 dalam satu segmen. Metode lokal menjaga tren lurus jika sampel
+berjarak teratur, tetapi rentan di patahan lereng dan tidak menguji bias
+sepanjang lintasan. Tiga titik di tiap ujung rentang kontinu tidak diuji.
+terrain_guard=True mengaktifkan metode lokal untuk EDT. Pengaturan khusus
+yang diturunkan dari preset mempertahankan metode preset itu.
+
+TP = spike terdeteksi, FP = tanda di luar spike, FN = spike terlewat,
+TN = pengamatan berkedalaman tanpa spike dan tanpa tanda. Bias seluruh C03
+tidak dihitung sebagai spike. Pilih skor F0,5 = 5TP/(5TP+4FP+FN) tertinggi
+agar lebih mengutamakan presisi. Jika seri, utamakan metode lama lalu ambang
+terbesar yang seri. Empat preset memperoleh 0,25 m karena lonjakan minimum
+yang diuji 0,55 m dan noise kecil. Angka ini juga batas bawah pencarian.
+Jangan menganggap 0,25 m sebagai batas universal untuk data lapangan.
+
+Pilot.csv merekam uji pendahuluan sebelum metode lokal diterapkan pada R dan S.
+Setelah melihat masalah R3 dan S3, metode dibandingkan kembali pada kasus 1–2.
+Results.csv memakai realisasi noise baru untuk semua kasus 3 dengan morfologi
+yang sama. Ini uji ulang internal, bukan validasi buta pada lokasi independen.
+Spike periodik terisolasi lebih mudah ditemukan daripada anomali berkelompok.
+Kolom Above dan Within berasal dari skrining crossing bawaan yang menggunakan
+geometri lolos dan dapat menyertakan Z anomaly. Clean menghitung titik model.
+Jangan menafsirkan hasil deteksi spike sebagai kelulusan TVU.
+
+4    REPRODUKSI
+
+Pada salinan paket Source 1.2.1 dengan dependensi tersedia, jalankan dari
+folder BATHYROOM. Perintah ini menulis ulang ZIP dan CSV hasil pengujian.
+python "Seabed Examples/Methods/build.py" generate tune validate
+python "Seabed Examples/Methods/atlas.py"
+Atlas memerlukan matplotlib tambahan. Pilot.csv dan Legacy_1_2.csv adalah
+arsip historis. Lihat fungsi bed dan tracks untuk rumus serta seed per contoh.
