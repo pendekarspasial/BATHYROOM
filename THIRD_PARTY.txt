@@ -1,10 +1,18 @@
-BATHYROOM 1.1   /   Runtime components
+BATHYROOM 2.0.1   /   Source edition
 
-The portable Windows edition includes CPython 3.12.10 x64 and Tcl/Tk from
-the Python Software Foundation Windows distribution. See runtime/LICENSE.txt
-and the licence notices in runtime/packages/*.dist-info. The application
-uses NumPy, SciPy, contourpy, Pillow, ReportLab, openpyxl, pyproj, pyshp,
-rasterio, laspy, lazrs and Shapely. Third-party projects retain their own
-copyrights and licences. The packages directory contains installed wheel
-metadata, dependency notices, PROJ and GDAL data. The separate source
-edition uses requirements.txt and does not include a Windows runtime.
+This package includes application source, documentation and synthetic data.
+It does not contain the Windows Python runtime, Qt libraries or dependency
+wheels. Install the packages listed in requirements.txt using pip.
+
+The graphical interface uses Qt for Python through PySide6-Essentials and
+Shiboken6. For Qt licence options including LGPLv3, notices and sources, see
+https://www.qt.io/licensing/open-source-lgpl-obligations
+https://code.qt.io/cgit/pyside/pyside-setup.git/
+https://www.gnu.org/licenses/lgpl-3.0.html
+
+The processing code uses CPython and its Tcl/Tk modules, NumPy, SciPy,
+contourpy, Pillow, ReportLab, openpyxl, pyproj, pyshp, rasterio, laspy,
+lazrs and Shapely. Other libraries such as PROJ and GDAL may ship with
+the installed wheels. These projects retain their respective copyrights
+and licences. Consult package metadata and licence files in the installed
+environment for the specific versions used.

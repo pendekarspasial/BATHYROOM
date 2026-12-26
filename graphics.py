@@ -39,7 +39,7 @@ def top_transform(s,w,h,zoom,dx,dy):
     cx,cy=s.center
     return (w-55)/2+dx-cx*k,h/2+dy+cy*k,k
 
-def plan(s,ch,w,h,zoom,dx,dy,interval,labels,quick=False,all_labels=False,style=None):
+def plan(s,ch,w,h,zoom,dx,dy,interval,labels,quick=False,all_labels=False,style=None,decorate=True,paint_grid=True):
     x0,y0,k=top_transform(s,w,h,zoom,dx,dy)
     bounds=(-x0/k,(y0-h)/k,(w-x0)/k,y0/k)
     # Sample visible output cells, avoiding full-survey high resolution arrays.
@@ -55,6 +55,7 @@ def plan(s,ch,w,h,zoom,dx,dy,interval,labels,quick=False,all_labels=False,style=
     colors=np.clip(rgb*relief.shade_map(z,ii*s.cell,jj*s.cell,opt),0,255).astype('u1')
     colors[~np.isfinite(z)]=255
     img=Image.fromarray(colors[iy[:,None],ix[None,:]]).resize((w,h),Image.Resampling.NEAREST)
+    if not paint_grid:img=Image.new("RGB",(w,h),"white")
     d=ImageDraw.Draw(img)
     busy=[]
     def space(u,v,rx,ry):
@@ -91,6 +92,7 @@ def plan(s,ch,w,h,zoom,dx,dy,interval,labels,quick=False,all_labels=False,style=
                 main,dec=f'{subset[i,2]:.1f}'.split('.')
                 text(d,(a,b),main,15,'#0d2337',True,'rm',2)
                 text(d,(a+1,b+5),dec,11,'#0d2337',True,'lm',2)
+    if not decorate:return img
     length=10**math.floor(math.log10(95/k))
     for mult in [5,2,1]:
         if length*mult*k<=95: length*=mult;break
@@ -192,6 +194,6 @@ def scene(s,ch,w,h,az,tilt,zoom,ve,dx,dy,quick,style=None):
             midpt=start[0]+vx*t,start[1]+vy*t
             lab(midpt,f'{s.origin[n]+s.span[n]*t:.0f}',nx*33,ny*20,c=col)
         lab(((start[0]+end[0])/2,(start[1]+end[1])/2),label,nx*32,ny*20,c=col,bold=True)
-    text(d,(10,h-11),f'UTM (m)    Z depth (m)    ×{ve:g}',11,anchor='lm',halo=2)
+    text(d,(10,h-11),f'XY (m)    Z depth (m)    ×{ve:g}',11,anchor='lm',halo=2)
     legend(img,s,az,style)
     return img

@@ -1,3 +1,7 @@
+ARCHIVED 1.x NOTES
+For version 2.0 start with README.md and QUICK_START_ID.txt. Menu locations,
+packaging and interface descriptions below refer to the previous version.
+
 BATHYROOM 1.2.1    |    Windows quick start
 
 Extract the full archive. Open BATHYROOM.exe in the x64 edition or

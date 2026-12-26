@@ -1,3 +1,14 @@
+2.0.1   Windows setup patch. Accept PySide6-Essentials 6.12.x, prefer Python 3.12 x64, isolate version-specific environments, and save pip output to install.log. No changes to processing or QC.
+        GitHub source package includes a combined Methods/Events.csv with a survey ID column.
+
+2.0    Single-window Qt workspace
+        Overview, Cleaning, QC, Model and Profile share resizable panels.
+        Linked depth views retain inspection context across depth changes.
+        Background rendering reuses cached map frames during navigation.
+        Portable projects save the current workspace and retain the 1.x engine format.
+        Includes a synthetic North Channel project and an offscreen regression test.
+        The earlier QC calculation and the five calibrated seabed presets are unchanged.
+
 1.2.1   Seabed Examples holds 15 dual-depth EDT surveys and an atlas. Updated EDT presets use spacing-based geometry and calibrated spike thresholds. All except Low relief use a local along-track detector. Check Advanced settings before processing field surveys.
 
 BATHYROOM 1.2  /  Acquisition timestamps, pooled CI screen, separate delta check, field notes, temporal chart, per-crossing reviews, polygon acceptance, manual crossings and reference snapshots, active Excel formulas. See QUICK_START_ID.txt.

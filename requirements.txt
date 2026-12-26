@@ -10,3 +10,4 @@ rasterio
 laspy
 lazrs
 shapely>=2
+PySide6-Essentials>=6.7,<6.13

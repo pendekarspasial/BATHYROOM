@@ -76,13 +76,15 @@ def write(path,headers,rows):
     with open(path,'w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(headers);w.writerows(rows)
 def generate():
+    records=[]
     for i in range(5):
         folder(i).mkdir(exist_ok=True)
         for j in range(3):
-            events=[]
             with zipfile.ZipFile(file(i,j),'w',zipfile.ZIP_DEFLATED) as f:
-                for name,b,e in tracks(i,j):f.writestr(name,b);events.extend(e)
-            write(ROOT/'Methods'/(code(i,j)+'_events.csv'),['EDT','row','event','channel','offset_m','true_depth_m'],events)
+                for name,b,events in tracks(i,j):
+                    f.writestr(name,b)
+                    records.extend([code(i,j),*event] for event in events)
+    write(ROOT/'Methods'/'Events.csv',['ID','EDT','row','event','channel','offset_m','true_depth_m'],records)
 from functools import lru_cache
 @lru_cache(maxsize=2)
 def parsed(i,j):

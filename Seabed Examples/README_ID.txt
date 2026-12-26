@@ -1,11 +1,11 @@
-BATHYROOM 1.2.1    /    SEABED EXAMPLES
+BATHYROOM 2.0.1    /    SEABED EXAMPLES
 15 survei sintetis untuk latihan dan pengujian SBES
 
 MULAI DALAM TIGA LANGKAH
 
 1. Buka Seabed Atlas.pdf untuk membandingkan bentuk ideal dan profil tiap skenario.
    Warna mengikuti rentang kedalaman masing-masing panel. Sumbu lokal dalam meter.
-2. Pilih satu ZIP di subfolder 01 sampai 05 dari menu Input. Biarkan ZIP tersebut
+2. Pilih satu ZIP di subfolder 01 sampai 05 dari New project > Survey file. Biarkan ZIP tersebut
    tetap terkompresi. Jangan pilih folder induk. Pilih direktori hasil terpisah.
 3. Pilih preset sesuai tabel, Main direction NS, order 1a dan radius 2 m.
    Klik Process survey. Pengaturan TVU ini hanya untuk mereproduksi Results.csv.
@@ -23,7 +23,7 @@ CARA MENGUJI
 • L2. Periksa lintasan M02 yang bergeser halus hingga sekitar batas koridor.
   Bandingkan dengan garis Plan. M05 mengandung jeda tambahan 8 detik.
 • R3. Bandingkan profil melintang alur dengan lonjakan tunggal pada daftar
-  Methods/R3_events.csv. Relief alami dapat melebihi ambang residual lokal.
+  Methods/Events.csv dengan filter ID R3. Relief alami dapat melebihi ambang residual lokal.
 • S3. Ikuti Main dengan Along track. Riak kecil dapat menghilang pada grid kasar.
   Profil pengamatan lebih tepat untuk mengecek bentuk berskala 10 m.
 • W3. Periksa perubahan kemiringan yang tajam di kaki dan bibir lereng.
@@ -43,7 +43,7 @@ BERKAS PEMERIKSAAN
 Presets.csv berisi parameter aktual. Methods/Legacy_1_2.csv menyimpan set lama.
 Results.csv memuat 2 baris per survei, D1 dan D2. Records dan EDT tidak boleh
 dijumlahkan lintas kanal untuk menghitung jumlah rekaman dan file unik.
-Methods/*_events.csv berisi nomor baris fisik EDT mulai 1, kanal, jenis kejadian,
+Methods/Events.csv berisi ID survei, nomor baris fisik EDT mulai 1, kanal, jenis kejadian,
 besar spike bertanda dan kedalaman ideal sebelum seluruh galat. Kanal 0 berarti
 keduanya. no_depth menandai flag pada dua kanal. fallback menandai D1 yang
 memerlukan D2. Bias C03, pergeseran jalur dan jeda waktu dijelaskan di atas

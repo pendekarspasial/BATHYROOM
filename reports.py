@@ -53,7 +53,7 @@ def write(folder,p,s,i,ctx,extra):
     inventory_rows=[('Input groups',len(p.lines)),('Failed',len(p.errors)),('Input rows',p.size),
                     ('Positioned rows',sum(len(l[7]) for l in p.lines)),('Clean fallback',filled)]
     if 'txt' in extra:
-        out=['BATHYROOM 1.2.1    /    '+title,f'Depth {ch}    /    EPSG {p.epsg}']
+        out=['BATHYROOM 2.0.1    /    '+title,f'Depth {ch}    /    EPSG {p.epsg}']
         for name,rows in [('Project',meta.items()),('Inventory',inventory_rows),('Processing',params),
                           ('Statistics   /   Cleaning',clean),('Statistics   /   Crossings',qc)]:
             out+=['',name.upper()]+[f'{key:28}  {number(val)}' for key,val in rows if val!='']
@@ -67,7 +67,7 @@ def write(folder,p,s,i,ctx,extra):
     from reportlab.lib.utils import ImageReader
     W,H=A4
     c=Canvas(str(folder/'report.pdf'),pagesize=A4,pageCompression=1)
-    c.setTitle(f'{title} | Depth {ch}');c.setAuthor('BATHYROOM 1.2.1')
+    c.setTitle(f'{title} | Depth {ch}');c.setAuthor('BATHYROOM 2.0.1')
     ink='#112f44';teal='#006e70';muted='#4d6778';blue='#3e52c6';red='#a63c29'
     def label(x,y,t,size=10,bold=False,col=ink,width=505,right=False):
         font='Helvetica-Bold' if bold else 'Helvetica'
@@ -83,7 +83,7 @@ def write(folder,p,s,i,ctx,extra):
         c.setFillColor(HexColor(col));c.rect(x,H-y-h,w,h,stroke=0,fill=1)
     def header(page,name):
         rect(0,0,W,6,teal)
-        label(38,37,'BATHYROOM    /    1.2.1',11,True,teal)
+        label(38,37,'BATHYROOM    /    2.0.1',11,True,teal)
         label(W-38,37,f'DEPTH {ch}     /     {name.upper()}',9,True,muted,right=True)
         line(38,49,W-38)
         line(38,793,W-38)
